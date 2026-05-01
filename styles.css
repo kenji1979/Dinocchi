@@ -333,8 +333,8 @@ h2 {
   animation: eggWiggle 1.7s ease-in-out infinite;
 }
 
-.egg.cracking::before,
-.egg.cracking::after {
+.egg.cracked::before,
+.egg.cracked::after {
   position: absolute;
   content: "";
   left: 21%;
@@ -345,12 +345,12 @@ h2 {
   transform: rotate(-8deg);
 }
 
-.egg.cracking::before {
+.egg.cracked::before {
   top: 42%;
   clip-path: polygon(0 25%, 20% 25%, 24% 100%, 32% 25%, 52% 25%, 58% 95%, 66% 25%, 100% 25%, 100% 80%, 0 80%);
 }
 
-.egg.cracking::after {
+.egg.cracked::after {
   top: 50%;
   opacity: 0.45;
   transform: rotate(10deg) scaleX(0.72);
@@ -364,47 +364,75 @@ h2 {
   position: relative;
   width: min(58vw, 310px);
   height: min(50vw, 285px);
+  --dino-main: var(--dino);
+  --dino-light: var(--accent);
   animation: idle 2.7s ease-in-out infinite;
   cursor: pointer;
 }
 
-.dino.walking {
+.dino.walking,
+.dino.action-explore {
   animation: walk 1.8s ease-in-out infinite;
 }
 
-.dino.happy {
+.dino.happy,
+.dino.action-feed,
+.dino.action-play,
+.dino.action-pet {
   animation: happyDance 0.62s ease-in-out 3;
 }
 
-.dino.sleeping {
+.dino.sleeping,
+.dino.sleepy,
+.dino.action-sleep {
   animation: sleepSway 3s ease-in-out infinite;
 }
 
-.dino.flying {
+.dino.flying,
+.dino.pteranodon {
   animation: flyLoop 2.4s ease-in-out infinite;
 }
 
-.dino.swimming {
+.dino.swimming,
+.dino.mosasaurus,
+.dino.action-bath {
   animation: swimLoop 2.2s ease-in-out infinite;
+}
+
+.dino.hungry .mouth {
+  height: 9%;
+  border: 3px solid rgba(38, 50, 56, 0.72);
+  border-radius: 50%;
 }
 
 .body,
 .head,
-.snout,
 .belly,
 .eye,
-.leg,
+.foot,
 .arm,
 .tail,
-.horn,
 .crest,
 .wing,
 .claw,
 .fin,
-.bubble,
 .tooth,
-.spot {
+.cheek,
+.mouth,
+.beak,
+.stage-badge,
+.dino-shadow {
   position: absolute;
+}
+
+.dino-shadow {
+  left: 24%;
+  bottom: 0;
+  width: 56%;
+  height: 11%;
+  border-radius: 50%;
+  background: rgba(36, 78, 51, 0.18);
+  filter: blur(2px);
 }
 
 .body {
@@ -436,7 +464,7 @@ h2 {
   box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.08);
 }
 
-.snout {
+.beak {
   right: -19%;
   top: 42%;
   width: 40%;
@@ -473,7 +501,7 @@ h2 {
   left: 67%;
 }
 
-.smile {
+.mouth {
   position: absolute;
   right: 4%;
   top: 64%;
@@ -495,7 +523,23 @@ h2 {
   animation: tailWag 1.8s ease-in-out infinite;
 }
 
-.leg {
+.cheek {
+  top: 54%;
+  width: 10%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 138, 154, 0.55);
+}
+
+.cheek.left {
+  left: 36%;
+}
+
+.cheek.right {
+  right: 3%;
+}
+
+.foot {
   bottom: 3%;
   width: 16%;
   height: 24%;
@@ -503,11 +547,11 @@ h2 {
   background: var(--dino-dark);
 }
 
-.leg.left {
+.foot.left {
   left: 34%;
 }
 
-.leg.right {
+.foot.right {
   left: 55%;
 }
 
@@ -548,7 +592,7 @@ h2 {
   height: 7%;
 }
 
-.therizinosaurus .claw {
+.therizino .claw {
   top: 66%;
   width: 22%;
   height: 7%;
@@ -556,32 +600,23 @@ h2 {
   background: #f8f2d4;
 }
 
-.therizinosaurus .claw.left {
+.therizino .claw.left {
   left: 16%;
   transform: rotate(25deg);
 }
 
-.therizinosaurus .claw.right {
+.therizino .claw.right {
   right: 5%;
   transform: rotate(-30deg);
 }
 
-.tyrannosaurus .tooth {
+.trex .tooth {
   right: 0;
   top: 66%;
   width: 22%;
   height: 14%;
   background: #fff7e5;
   clip-path: polygon(0 0, 50% 100%, 100% 0);
-}
-
-.tyrannosaurus .horn {
-  left: 44%;
-  top: -5%;
-  width: 11%;
-  height: 12%;
-  border-radius: 55% 55% 20% 20%;
-  background: var(--dino-dark);
 }
 
 .pteranodon .crest {
@@ -642,6 +677,18 @@ h2 {
   border: 3px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
   animation: bubbleRise 1.8s ease-in infinite;
+}
+
+.stage-badge {
+  right: 7%;
+  bottom: 6%;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #258057;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 900;
+  box-shadow: 0 6px 14px rgba(37, 128, 87, 0.12);
 }
 
 .speech-bubble {

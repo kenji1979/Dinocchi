@@ -5,6 +5,7 @@ const DINOS = [
     emoji: "🌿",
     color: "#7acb6d",
     accent: "#ffe47a",
+    dark: "#4f9c53",
     habitat: "leafy",
     personality: "やさしいつめの名人",
     favorite: "木の実",
@@ -19,6 +20,7 @@ const DINOS = [
     emoji: "🍖",
     color: "#f28b57",
     accent: "#ffe07d",
+    dark: "#b85a3e",
     habitat: "volcano",
     personality: "げんきなあまえんぼう",
     favorite: "ほねつき肉",
@@ -33,6 +35,7 @@ const DINOS = [
     emoji: "☁️",
     color: "#70b7ef",
     accent: "#fff4a8",
+    dark: "#3d86bd",
     habitat: "sky",
     personality: "そらとぶ好奇心さん",
     favorite: "さかな",
@@ -47,6 +50,7 @@ const DINOS = [
     emoji: "🐟",
     color: "#56c3c9",
     accent: "#b9f8ff",
+    dark: "#238995",
     habitat: "water",
     personality: "ぷかぷか遊びの天才",
     favorite: "イカ",
@@ -123,6 +127,7 @@ let audio = null;
 let soundOn = false;
 let actionLock = false;
 let bgmTimer = null;
+let activeActionId = null;
 
 const els = {
   statusPanel: document.querySelector("#statusPanel"),
@@ -232,8 +237,9 @@ function renderPet() {
   const stage = state.stats.growth >= 70 ? "こども" : "あかちゃん";
   const sleepClass = state.stats.energy < 25 ? " sleepy" : "";
   const hungryClass = state.stats.hunger < 25 ? " hungry" : "";
+  const actionClass = activeActionId ? ` action-${activeActionId}` : "";
   els.petMount.innerHTML = `
-    <button class="dino ${dino.id}${sleepClass}${hungryClass}" type="button" aria-label="${dino.name}をなでる" style="--dino:${dino.color}; --accent:${dino.accent}">
+    <button class="dino ${dino.id}${sleepClass}${hungryClass}${actionClass}" type="button" aria-label="${dino.name}をなでる" style="--dino:${dino.color}; --accent:${dino.accent}; --dino-dark:${dino.dark}">
       <span class="dino-shadow"></span>
       <span class="tail ${dino.parts.tail}"></span>
       ${dino.parts.wings ? '<span class="wing left"></span><span class="wing right"></span>' : ""}
@@ -413,10 +419,11 @@ function maybeAwardSticker(actionId) {
 }
 
 function animateCare(actionId) {
-  const pet = els.petMount.querySelector(".dino");
-  if (!pet) return;
-  pet.classList.add(`action-${actionId}`);
-  setTimeout(() => pet.classList.remove(`action-${actionId}`), 700);
+  activeActionId = actionId;
+  setTimeout(() => {
+    activeActionId = null;
+    renderPet();
+  }, 700);
 }
 
 function say(message) {
